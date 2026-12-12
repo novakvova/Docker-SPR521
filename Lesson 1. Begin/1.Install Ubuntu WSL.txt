@@ -75,6 +75,18 @@ dotnet BeginDocker.dll --urls http://0.0.0.0:5000
 
 dotnet BeginDocker.dll --urls http://localhost:4075
 
+-----------Clone Porject github----------------------
+cd /
+git clone https://github.com/novakvova/Docker-SPR521.git
+cd Docker-SPR521/Lesson\ 1.\ Begin/BeginDocker/
+cd BeginDocker
+dotnet publish --configuration Release
+cd bin/Release/net9.0/publish/
+dotnet BeginDocker.dll --urls http://0.0.0.0:5000
+http://172.18.47.85:5000/
+http://local.spr521.com:5000/
+
+
 --------Add Service Ubuntu-----------
 Треба стоврити сервіс де воно саме буде запускати додаток
 sudo nano /etc/systemd/system/local.spr311.com.service
