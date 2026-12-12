@@ -150,3 +150,14 @@ location / {
 
 sudo systemctl restart nginx
 sudo systemctl status nginx
+
+-----------Глобальне оновлення сайту-----------------
+1.Пушимо на гітхаб
+2.На сервері пулимо
+cd /Docker-SPR521
+git pull
+3.Зупинити службу
+sudo systemctl stop spr521.itstep.click.service
+4.Зробити новий publish
+cd /Lesson\ 1.\ Begin/BeginDocker/BeginDocker/
+dotnet publish --configuration Release
