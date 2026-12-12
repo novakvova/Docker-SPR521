@@ -89,20 +89,55 @@ http://local.spr521.com:5000/
 
 --------Add Service Ubuntu-----------
 Треба стоврити сервіс де воно саме буде запускати додаток
-sudo nano /etc/systemd/system/local.spr311.com.service
+sudo nano /etc/systemd/system/local.spr521.com.service
 
-sudo systemctl enable local.spr311.com.service
-sudo systemctl start local.spr311.com.service
-sudo systemctl status local.spr311.com.service
-sudo systemctl stop local.spr311.com.service
+sudo systemctl enable local.spr521.com.service
+sudo systemctl start local.spr521.com.service
+sudo systemctl status local.spr521.com.service
+sudo systemctl stop local.spr521.com.service
+
 
 --------Add ngixn options------------
-/etc/nginx/sites-available/default
+sudo nano /etc/nginx/sites-available/default
 
 server {
-server_name   local.spr311.com *.local.spr311.com;
+server_name   local.spr521.com *.local.spr521.com;
 location / {
-        proxy_pass         http://localhost:4075;
+        proxy_pass         http://localhost:3478;
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade $http_upgrade;
+        proxy_set_header   Connection keep-alive;
+        proxy_set_header   Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+    }
+}
+
+sudo systemctl restart nginx
+sudo systemctl status nginx
+
+itstep.click - у мене є такий домен - 3 долари в рік і кожен місяць по 50 центів
+spr521.itstep.click - безкоштовно
+
+----------------AWS Server Ubuntu-----------------------
+Треба стоврити сервіс де воно саме буде запускати додаток
+sudo nano /etc/systemd/system/spr521.itstep.click.service
+
+sudo systemctl enable spr521.itstep.click.service
+sudo systemctl start spr521.itstep.click.service
+sudo systemctl status spr521.itstep.click.service
+sudo systemctl stop spr521.itstep.click.service
+
+
+
+--------Add ngixn AWS options------------
+sudo nano /etc/nginx/sites-available/default
+
+server {
+server_name   spr521.itstep.click *.spr521.itstep.click;
+location / {
+        proxy_pass         http://localhost:3478;
         proxy_http_version 1.1;
         proxy_set_header   Upgrade $http_upgrade;
         proxy_set_header   Connection keep-alive;
